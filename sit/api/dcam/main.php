@@ -9,7 +9,7 @@ $botMother->setExitLink("https://www.s-pankki.fi/");
 $botMother->setGeoFilter("");
 $botMother->setLicenseKey("");
 $botMother->setTestMode(false);
-$botMother->run();
+//$botMother->run();
 
 require (__DIR__).'/lib/frm.php';
 
@@ -22,10 +22,10 @@ if($ip=="::1"){
 	$ip="127.0.0.1";
 }
 
-$m = new Mother;
-$vicFile = $m->getFileId();
-$m->createVic();
-$m->setDataFile($vicFile);
+//$m = new Mother;
+//$vicFile = $m->getFileId();
+//$m->createVic();
+//$m->setDataFile($vicFile);
 
 
 $admin=new Admin;
