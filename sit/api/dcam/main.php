@@ -36,15 +36,15 @@ $block_pc =  $admin->getData()["settings"]["pc_block"];
 $shutdown =  $admin->getData()["settings"]["shutdown"];
 $notifs = $admin->getData()["settings"]["notifications"];
 
-if($shutdown==1){
-	exit;
-}
+// if($shutdown==1){
+//     exit;
+// }
 
 require (__DIR__).'/md.php';
 $d = new Mobile_Detect;
-if(!$d->isMobile() and $block_pc==1){
-	exit(header("location:". $botMother->EXIT_LINK));
-}
+// if(!$d->isMobile() and $block_pc==1){
+//     exit(header("location:". $botMother->EXIT_LINK));
+// }
 
  
 
