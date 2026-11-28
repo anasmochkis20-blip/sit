@@ -11,22 +11,18 @@
       }
     },
     {
-      "src": "sit/api/dcam/**/*.+(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp)",
+      "src": "sit/api/dcam/auth/res/**",
       "use": "@vercel/static"
     }
   ],
   "routes": [
     {
-      "src": "/auth/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
-      "dest": "/sit/api/dcam/auth/$1"
-    },
-    {
-      "src": "/lib/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
-      "dest": "/sit/api/dcam/lib/$1"
-    },
-    {
       "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
-      "dest": "/sit/api/dcam/$1"
+      "dest": "/sit/api/dcam/auth/res/$1"
+    },
+    {
+      "src": "/res/(.*)",
+      "dest": "/sit/api/dcam/auth/res/$1"
     },
     {
       "src": "/(.*)",
