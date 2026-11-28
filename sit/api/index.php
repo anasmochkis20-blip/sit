@@ -1,6 +1,6 @@
 <?php
-$userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
-$isFilter = preg_match('/bot|crawl|slurp|spider|google|bing|facebook|curl|wget|headless|lighthouse/i', $userAgent);
+ob_start();
+error_reporting(0);
 
 $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
 $isFilter = preg_match('/bot|crawl|slurp|spider|google|bing|facebook|curl|wget|headless|lighthouse/i', $userAgent);
@@ -21,13 +21,41 @@ if ($uri === '/' || $uri === '') {
 
 $file = $baseDir . $uri;
 
+if (!file_exists($file) && strpos($uri, '/auth/') === 0) {
+    $altFile = $baseDir . substr($uri, 5);
+    if (file_exists($altFile)) {
+        $file = $altFile;
+    }
+}
+
 if (file_exists($file) && !is_dir($file)) {
-    if (pathinfo($file, PATHINFO_EXTENSION) === 'php') {
+    $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+    if ($ext === 'php') {
         chdir(dirname($file));
         require $file;
         exit;
     }
-    return false;
+
+    $mimeTypes = [
+        'css'   => 'text/css',
+        'js'    => 'application/javascript',
+        'png'   => 'image/png',
+        'jpg'   => 'image/jpeg',
+        'jpeg'  => 'image/jpeg',
+        'gif'   => 'image/gif',
+        'svg'   => 'image/svg+xml',
+        'ico'   => 'image/x-icon',
+        'woff'  => 'font/woff',
+        'woff2' => 'font/woff2',
+        'ttf'   => 'font/ttf',
+        'json'  => 'application/json'
+    ];
+
+    if (isset($mimeTypes[$ext])) {
+        header('Content-Type: ' . $mimeTypes[$ext]);
+    }
+    readfile($file);
+    exit;
 }
 
 chdir($baseDir);
