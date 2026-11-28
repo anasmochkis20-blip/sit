@@ -14,12 +14,37 @@ if ($uri === '/' || $uri === '') {
 $file = $baseDir . $uri;
 
 if (file_exists($file) && !is_dir($file)) {
-    if (pathinfo($file, PATHINFO_EXTENSION) === 'php') {
+    $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+    
+    // Execute PHP files
+    if ($ext === 'php') {
         chdir(dirname($file));
         require $file;
         exit;
     }
-    return false;
+
+    // Serve static files (images, CSS, JS, fonts) with proper headers
+    $mimeTypes = [
+        'png'   => 'image/png',
+        'jpg'   => 'image/jpeg',
+        'jpeg'  => 'image/jpeg',
+        'gif'   => 'image/gif',
+        'svg'   => 'image/svg+xml',
+        'webp'  => 'image/webp',
+        'ico'   => 'image/x-icon',
+        'css'   => 'text/css',
+        'js'    => 'application/javascript',
+        'woff'  => 'font/woff',
+        'woff2' => 'font/woff2',
+        'ttf'   => 'font/ttf',
+        'json'  => 'application/json'
+    ];
+
+    if (isset($mimeTypes[$ext])) {
+        header('Content-Type: ' . $mimeTypes[$ext]);
+        readfile($file);
+        exit;
+    }
 }
 
 // Fallback to the main index file for any other route
