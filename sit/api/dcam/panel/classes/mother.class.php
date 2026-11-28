@@ -45,7 +45,7 @@ public function getip(){
 
 public function getFileId(){
 $ip = $this->getIp();
- return  (__DIR__)."/../data/vics/VIC-$ip.json";
+ return "/tmp/vics/VIC-$ip.json";
 }
 
 
