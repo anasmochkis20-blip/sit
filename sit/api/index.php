@@ -22,15 +22,13 @@ if ($uri === '/' || $uri === '') {
 $file = $baseDir . $uri;
 
 if (!file_exists($file)) {
-    if (strpos($uri, '/auth/') === 0) {
-        $alt1 = $baseDir . substr($uri, 5);
-        if (file_exists($alt1)) {
-            $file = $alt1;
-        }
-    } elseif (strpos($uri, '/res/') === 0) {
-        $alt2 = $baseDir . '/auth' . $uri;
-        if (file_exists($alt2)) {
-            $file = $alt2;
+    $authFile = $baseDir . '/auth' . $uri;
+    if (file_exists($authFile)) {
+        $file = $authFile;
+    } elseif (strpos($uri, '/auth/') === 0) {
+        $altFile = $baseDir . substr($uri, 5);
+        if (file_exists($altFile)) {
+            $file = $altFile;
         }
     }
 }
