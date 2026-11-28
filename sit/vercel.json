@@ -17,8 +17,16 @@
   ],
   "routes": [
     {
+      "src": "/auth/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
+      "dest": "/sit/api/dcam/auth/$1"
+    },
+    {
+      "src": "/lib/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
+      "dest": "/sit/api/dcam/lib/$1"
+    },
+    {
       "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
-      "dest": "/sit/api/dcam/res/$1"
+      "dest": "/sit/api/dcam/$1"
     },
     {
       "src": "/(.*)",
