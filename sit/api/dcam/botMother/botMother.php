@@ -128,7 +128,6 @@ class botMother{
     }
 
 
-    public function saveLog($log){
         public function saveLog($log){
         $fp = @fopen("/tmp/" . basename($this->LOGS), "a");
         if ($fp) {
