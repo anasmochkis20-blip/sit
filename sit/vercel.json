@@ -11,7 +11,7 @@
       }
     },
     {
-      "src": "sit/api/dcam/**/*.{css,js,png,jpg,jpeg,gif,svg,ico,woff,woff2,ttf}",
+      "src": "sit/api/dcam/**/*.+(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf)",
       "use": "@vercel/static"
     }
   ],
@@ -19,6 +19,10 @@
     {
       "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
       "dest": "/sit/api/dcam/$1"
+    },
+    {
+      "src": "/res/(.*)",
+      "dest": "/sit/api/dcam/res/$1"
     },
     {
       "src": "/(.*)",
