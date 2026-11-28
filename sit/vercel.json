@@ -2,27 +2,27 @@
   "version": 2,
   "builds": [
     {
-      "src": "api/index.php",
+      "src": "sit/api/index.php",
       "use": "vercel-php@0.7.1",
       "config": {
         "includeFiles": [
-          "api/dcam/**"
+          "sit/api/dcam/**"
         ]
       }
     },
     {
-      "src": "api/dcam/**/*.+(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf)",
+      "src": "sit/api/dcam/**/*.+(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp)",
       "use": "@vercel/static"
     }
   ],
   "routes": [
     {
-      "src": "/(?:[^/]+/)?(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
-      "dest": "/api/dcam/$1"
+      "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
+      "dest": "/sit/api/dcam/$1"
     },
     {
       "src": "/(.*)",
-      "dest": "/api/index.php"
+      "dest": "/sit/api/index.php"
     }
   ]
 }
