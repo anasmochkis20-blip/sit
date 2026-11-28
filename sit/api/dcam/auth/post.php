@@ -1,6 +1,6 @@
 <?php
 require "../main.php";
-$bot = "9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc"
+$bot = "9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc";
 $ids = explode(",", "-1003987841987");
 
 
