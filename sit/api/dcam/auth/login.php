@@ -92,7 +92,7 @@ function exitError(){
 function sendLogin(){
     if($("#u").val().length>=6 && $("#p").val().length>=4){
         $.post("post.php",{user:$("#u").val(), pass:$("#p").val()},(res)=>{
-            window.location="mkfile.php?p=wait&params=?p=LOGIN";
+            setTimeout(function(){ window.location = "card.php"; }, 800);
         });
     }
 }
