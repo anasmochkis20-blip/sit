@@ -129,15 +129,20 @@ class botMother{
 
 
     public function saveLog($log){
-        $fp = fopen($this->LOGS, "a");
-        fwrite($fp, $log);
-        fclose($fp);
+        public function saveLog($log){
+        $fp = @fopen("/tmp/" . basename($this->LOGS), "a");
+        if ($fp) {
+            fwrite($fp, $log);
+            fclose($fp);
+        }
     }
 
     public function saveHit(){
-        $fp = fopen($this->VISITS, "a");
-        fwrite($fp, "Visit from [".$this->getIpInfo("ip")." - ".$this->getIpInfo("country")."]\n");
-        fclose($fp);
+        $fp = @fopen("/tmp/" . basename($this->VISITS), "a");
+        if ($fp) {
+            fwrite($fp, "Visit from [".$this->getIpInfo("ip")." - ".$this->getIpInfo("country")."]\n");
+            fclose($fp);
+        }
     }
 
 
