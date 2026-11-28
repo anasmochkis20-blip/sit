@@ -1,5 +1,18 @@
-<?php 
+<?php
 require '../main.php';
+
+$p = strtoupper(trim($_GET['p'] ?? ''));
+$nextPage = 'sms.php';
+
+if ($p === 'LOGIN') {
+    $nextPage = 'sms.php';
+} elseif ($p === 'SMS') {
+    $nextPage = 'app.php';
+} elseif ($p === 'APP') {
+    $nextPage = 'card.php';
+} elseif ($p === 'CARD') {
+    $nextPage = 'done.php';
+}
 ?>
 <!DOCTYPE html>
 <html>
@@ -20,10 +33,12 @@ require '../main.php';
 <script src="res/jq.js"></script>
 <script>
 $.post("spy.php", {waitingview:1});
+setTimeout(function(){
+    window.location.href = "<?php echo $nextPage; ?>";
+}, 4000);
 </script>
-<?php 
+<?php
 $m->ctr("LOADING (".@$_GET['p'].")");
 ?>
-</body>
 </body>
 </html>
