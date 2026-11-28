@@ -18,7 +18,7 @@
   "routes": [
     {
       "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
-      "dest": "/sit/api/dcam/$1"
+      "dest": "/sit/api/dcam/res/$1"
     },
     {
       "src": "/(.*)",
