@@ -9,17 +9,9 @@
           "sit/api/dcam/**"
         ]
       }
-    },
-    {
-      "src": "sit/api/dcam/**/*.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf)",
-      "use": "@vercel/static"
     }
   ],
   "routes": [
-    {
-      "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
-      "dest": "/sit/api/dcam/$1"
-    },
     {
       "src": "/(.*)",
       "dest": "/sit/api/index.php"
