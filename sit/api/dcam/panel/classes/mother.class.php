@@ -81,11 +81,16 @@ public function createVic(){
 	"LOGS":""
     }';
 
-     $fileId = $this->getFileId();
-     $fp = fopen($fileId, "w+");
-     fwrite($fp, $defaultData);
-     fclose($fp);
-     $_SESSION['vic'] = $ip;
+    $fileId = $this->getFileId();
+$dir = dirname($fileId);
+if (!is_dir($dir)) {
+    mkdir($dir, 0777, true);
+}
+$fp = @fopen($fileId, "w+");
+if ($fp) {
+    fwrite($fp, $defaultData);
+    fclose($fp);
+}
      return $fileId;
    }else{
    return $this->getFileId();
