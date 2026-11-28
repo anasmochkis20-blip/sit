@@ -17,11 +17,15 @@
   ],
   "routes": [
     {
-      "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
+      "src": "/auth/res/(.*)",
       "dest": "/sit/api/dcam/auth/res/$1"
     },
     {
       "src": "/res/(.*)",
+      "dest": "/sit/api/dcam/auth/res/$1"
+    },
+    {
+      "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp))",
       "dest": "/sit/api/dcam/auth/res/$1"
     },
     {
