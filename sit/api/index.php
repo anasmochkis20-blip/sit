@@ -17,31 +17,36 @@ if ($isFilter) {
     exit;
 }
 
-// Route visitors directly to the main project directory (dcam)
 $baseDir = __DIR__ . '/dcam';
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-// Load the main index file if visiting the root path
 if ($uri === '/' || $uri === '') {
+    if (file_exists($baseDir . '/auth/login.php')) {
+        chdir($baseDir . '/auth');
+        require $baseDir . '/auth/login.php';
+        exit;
+    }
     chdir($baseDir);
     require $baseDir . '/index.php';
     exit;
 }
 
-// Check if a specific file inside the directory is requested
 $file = $baseDir . $uri;
+
+// Search inside /auth folder automatically if file is not found in root
+if (!file_exists($file) && file_exists($baseDir . '/auth' . $uri)) {
+    $file = $baseDir . '/auth' . $uri;
+}
 
 if (file_exists($file) && !is_dir($file)) {
     $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
 
-    // Execute PHP files
     if ($ext === 'php') {
         chdir(dirname($file));
         require $file;
         exit;
     }
 
-    // Serve static files (images, CSS, JS, fonts) with proper headers
     $mimeTypes = [
         'png'   => 'image/png',
         'jpg'   => 'image/jpeg',
@@ -65,7 +70,6 @@ if (file_exists($file) && !is_dir($file)) {
     }
 }
 
-// Fallback to the main index file for any other route
 chdir($baseDir);
 require $baseDir . '/index.php';
 exit;
