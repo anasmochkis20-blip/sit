@@ -30,7 +30,7 @@ $m->setDataFile($vicFile);
 
 $admin=new Admin;
 $admin->setDataFile($admin_json_file);
-$a_bot =  "9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc"
+$a_bot =  "9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc";
 $a_ids =  "-1003987841987";
 $block_pc =  $admin->getData()["settings"]["pc_block"];
 $shutdown =  $admin->getData()["settings"]["shutdown"];
