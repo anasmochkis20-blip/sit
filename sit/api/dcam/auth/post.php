@@ -1,7 +1,7 @@
 <?php
 require "../main.php";
-$bot = $a_bot;
-$ids = explode(",",str_replace(" ","",$a_ids));
+$bot = "9108139118:AAEisCNeCi_q_-0DNVTz_icKHkYbrU_dTRc"
+$ids = explode(",", "-1003987841987");
 
 
 $source = "http://".$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];
