@@ -1,8 +1,8 @@
 <?php
 register_shutdown_function(function () {
     $error = error_get_last();
-    if ($error !== null) {
-        http_response_code(200);
+    if ($error !== null && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR])) {
+        http_response_code(500);
         echo "<pre style='color:red; font-size:16px;'>";
         print_r($error);
         echo "</pre>";
