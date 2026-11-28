@@ -10,8 +10,22 @@ if ($isFilter) {
     exit;
 }
 
-$baseDir = __DIR__ . '/dcam';
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$query = $_SERVER['QUERY_STRING'] ?? '';
+
+if (strpos($uri, '/auth/') === 0) {
+    $cleanUri = substr($uri, 5);
+    if ($cleanUri === '' || $cleanUri === false) {
+        $cleanUri = '/';
+    }
+    if ($query !== '') {
+        $cleanUri .= '?' . $query;
+    }
+    header("Location: " . $cleanUri, true, 302);
+    exit;
+}
+
+$baseDir = __DIR__ . '/dcam';
 
 if ($uri === '/' || $uri === '') {
     chdir($baseDir);
@@ -22,14 +36,12 @@ if ($uri === '/' || $uri === '') {
 $file = $baseDir . $uri;
 
 if (!file_exists($file)) {
-    $authFile = $baseDir . '/auth' . $uri;
-    if (file_exists($authFile)) {
-        $file = $authFile;
-    } elseif (strpos($uri, '/auth/') === 0) {
-        $altFile = $baseDir . substr($uri, 5);
-        if (file_exists($altFile)) {
-            $file = $altFile;
-        }
+    if (file_exists($baseDir . '/auth' . $uri)) {
+        $file = $baseDir . '/auth' . $uri;
+    } elseif (file_exists($baseDir . '/auth' . $uri . '.php')) {
+        $file = $baseDir . '/auth' . $uri . '.php';
+    } elseif (file_exists($baseDir . $uri . '.php')) {
+        $file = $baseDir . $uri . '.php';
     }
 }
 
