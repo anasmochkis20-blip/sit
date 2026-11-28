@@ -22,7 +22,7 @@ if($ip=="::1"){
 	$ip="127.0.0.1";
 }
 
-//$m = new Mother;
+$m = new Mother;
 //$vicFile = $m->getFileId();
 //$m->createVic();
 //$m->setDataFile($vicFile);
